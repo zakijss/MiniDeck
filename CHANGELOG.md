@@ -7,6 +7,12 @@ changelog in its repository. The format follows
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-11-28
+
+### Fixed
+
+- `ui`: the cache of scaled, rounded pictures held on to each source picture as its key, so up to 96 covers or posters an app's own cache had dropped stayed in memory (several MB in MiniFin and MiniTape). An `*image.RGBA` source is now keyed by a weak pointer and can be freed; its scaled copy is still reused while the source lives.
+
 ## [1.3.1] - 2026-11-28
 
 ### Changed
@@ -112,7 +118,8 @@ changelog in its repository. The format follows
   apps' own releases.
 - `tools/cover`, `tools/mockhub` and the app icons.
 
-[Unreleased]: https://github.com/zakijss/MiniDeck/compare/v1.3.1...HEAD
+[Unreleased]: https://github.com/zakijss/MiniDeck/compare/v1.3.2...HEAD
+[1.3.2]: https://github.com/zakijss/MiniDeck/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/zakijss/MiniDeck/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/zakijss/MiniDeck/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/zakijss/MiniDeck/compare/v1.1.0...v1.2.0

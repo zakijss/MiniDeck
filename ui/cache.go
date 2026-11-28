@@ -5,6 +5,7 @@ import (
 	"image/color"
 	"image/draw"
 	"sync"
+	"weak"
 
 	xdraw "golang.org/x/image/draw"
 	"golang.org/x/image/math/fixed"
@@ -37,10 +38,22 @@ var pictures = struct {
 // otherwise hold tens of megabytes, more than an app has to spare.
 const maxPictureBytes = 6 << 20
 
+// picKey names a scaled picture by its source. An *image.RGBA source (what
+// the apps decode covers and posters into) is held by a weak pointer, so a
+// picture the app's own cache has let go of can be freed while its scaled
+// copy is still kept here; any other image type is held as it is.
 type picKey struct {
+	rgba   weak.Pointer[image.RGBA]
 	img    image.Image
 	w, h   int
 	radius int
+}
+
+func newPicKey(img image.Image, w, h, rad int) picKey {
+	if p, ok := img.(*image.RGBA); ok {
+		return picKey{rgba: weak.Make(p), w: w, h: h, radius: rad}
+	}
+	return picKey{img: img, w: w, h: h, radius: rad}
 }
 
 // ScaleCrop scales img to fill w x h with a Catmull-Rom filter, cutting
@@ -76,7 +89,7 @@ func ScaleCrop(img image.Image, w, h int) *image.RGBA {
 // thing not drawn in 2x2 blocks: cover art in blocks looked blurred), with
 // corners stepped in art pixels to match the frames around them.
 func scaledRound(img image.Image, w, h, rad int) *image.RGBA {
-	k := picKey{img, w, h, rad}
+	k := newPicKey(img, w, h, rad)
 	pictures.Lock()
 	defer pictures.Unlock()
 	if p, ok := pictures.m[k]; ok {
