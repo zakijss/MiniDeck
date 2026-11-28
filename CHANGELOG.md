@@ -7,6 +7,12 @@ changelog in its repository. The format follows
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-11-28
+
+### Changed
+
+- Mozilla's root certificates as of 23 November 2026 (`x509roots/fallback`).
+
 ## [1.3.0] - 2026-11-19
 
 ### Added
@@ -106,7 +112,8 @@ changelog in its repository. The format follows
   apps' own releases.
 - `tools/cover`, `tools/mockhub` and the app icons.
 
-[Unreleased]: https://github.com/zakijss/MiniDeck/compare/v1.3.0...HEAD
+[Unreleased]: https://github.com/zakijss/MiniDeck/compare/v1.3.1...HEAD
+[1.3.1]: https://github.com/zakijss/MiniDeck/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/zakijss/MiniDeck/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/zakijss/MiniDeck/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/zakijss/MiniDeck/compare/v1.0.4...v1.1.0
