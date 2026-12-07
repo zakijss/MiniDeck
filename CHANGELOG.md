@@ -7,6 +7,10 @@ changelog in its repository. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `tnet`: a certificate that isn't valid yet was explained as "expired?". Go reports both cases the same way, and on a Miyoo it means the device's clock is behind (MiniMart issue #5). The message now says so, gives the date the device thinks it is, and points to MiniTop's clock sync.
+
 ## [1.3.2] - 2026-11-28
 
 ### Fixed

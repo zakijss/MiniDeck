@@ -1,6 +1,7 @@
 package tnet
 
 import (
+	"crypto/x509"
 	"errors"
 	"net/url"
 	"os"
@@ -59,6 +60,13 @@ func TestExplain(t *testing.T) {
 		}
 		if strings.Contains(err.Error(), "secret") {
 			t.Errorf("Explain(%q) kept the URL: %q", in, err)
+		}
+	}
+	// a certificate not valid yet means the device clock is behind; one past its end is expired
+	for start, want := range map[time.Duration]string{time.Hour: "clock is behind", -time.Hour: "expired?"} {
+		ci := x509.CertificateInvalidError{Cert: &x509.Certificate{NotBefore: time.Now().Add(start)}, Reason: x509.Expired}
+		if err := Explain(&url.Error{Op: "Get", URL: "https://x/", Err: ci}); !strings.Contains(err.Error(), want) {
+			t.Errorf("certificate starting %v from now: %q, want it to mention %q", start, err, want)
 		}
 	}
 }

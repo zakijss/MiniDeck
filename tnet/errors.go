@@ -5,6 +5,7 @@ import (
 	"errors"
 	"net/url"
 	"strings"
+	"time"
 
 	// The Miyoo has no CA certificate store: use Go's copy of Mozilla's roots
 	// so HTTPS servers with public certificates (Let's Encrypt, tailscale
@@ -37,6 +38,9 @@ func Explain(err error) error {
 		return sentence("The server's HTTPS certificate isn't from a known authority (self-signed?). On your tailnet, use http:// instead: Tailscale already encrypts the connection.")
 	case errors.As(err, &hn):
 		return sentence("The server's HTTPS certificate is for a different name. Use the name on the certificate, or http:// on your tailnet.")
+	case errors.As(err, &ci) && ci.Cert != nil && time.Now().Before(ci.Cert.NotBefore):
+		// Go calls a certificate that isn't valid yet "expired" too; on the Miyoo that means the clock is behind.
+		return sentence("This device's clock is behind (it says " + time.Now().Format("2 January 2006") + "), so the server's certificate looks invalid. Set the clock: turn on Wi-Fi, open MiniTop and press X on Startup.")
 	case errors.As(err, &ci):
 		return sentence("The server's HTTPS certificate isn't valid (expired?). Check the server, or use http:// on your tailnet.")
 	case strings.Contains(s, "socks connect"):
