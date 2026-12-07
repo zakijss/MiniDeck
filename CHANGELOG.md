@@ -7,6 +7,8 @@ changelog in its repository. The format follows
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-07
+
 ### Fixed
 
 - `tnet`: a certificate that isn't valid yet was explained as "expired?". Go reports both cases the same way, and on a Miyoo it means the device's clock is behind (MiniMart issue #5). The message now says so, gives the date the device thinks it is, and points to MiniTop's clock sync.
@@ -122,7 +124,8 @@ changelog in its repository. The format follows
   apps' own releases.
 - `tools/cover`, `tools/mockhub` and the app icons.
 
-[Unreleased]: https://github.com/zakijss/MiniDeck/compare/v1.3.2...HEAD
+[Unreleased]: https://github.com/zakijss/MiniDeck/compare/v1.3.3...HEAD
+[1.3.3]: https://github.com/zakijss/MiniDeck/compare/v1.3.2...v1.3.3
 [1.3.2]: https://github.com/zakijss/MiniDeck/compare/v1.3.1...v1.3.2
 [1.3.1]: https://github.com/zakijss/MiniDeck/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/zakijss/MiniDeck/compare/v1.2.0...v1.3.0
