@@ -300,7 +300,7 @@ func send(name string) {
 	if len(q.Earlier) == 0 || id == "" {
 		return
 	}
-	body, _ := json.Marshal(batch{InstallID: id, App: name, Version: version.Version, Device: device(), OS: onion(), Events: q.Earlier})
+	body, _ := json.Marshal(batch{InstallID: id, App: name, Version: version.Version, Device: Device(), OS: Onion(), Events: q.Earlier})
 	done := post(body) || (fi != nil && time.Since(fi.ModTime()) > 7*24*time.Hour)
 	fileMu.Lock()
 	defer fileMu.Unlock()
@@ -331,8 +331,8 @@ func post(body []byte) bool {
 	return resp.StatusCode == 204 || resp.StatusCode == 400 || resp.StatusCode == 413
 }
 
-// device names the handheld from Onion's model file.
-func device() string {
+// Device names the handheld from Onion's model file.
+func Device() string {
 	switch strings.TrimSpace(readFile("/tmp/deviceModel")) {
 	case "354":
 		return "Miyoo Mini Plus"
@@ -344,8 +344,8 @@ func device() string {
 	return "unknown"
 }
 
-// onion is the installed Onion version, as "Onion 4.4.0".
-func onion() string {
+// Onion is the installed Onion version, as "Onion 4.4.0".
+func Onion() string {
 	if v := strings.TrimSpace(readFile("/mnt/SDCARD/.tmp_update/onionVersion/version.txt")); v != "" && len(v) <= 40 {
 		return "Onion " + v
 	}
