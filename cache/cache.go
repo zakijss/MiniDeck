@@ -83,6 +83,15 @@ func (c *Disk) Temp() (*os.File, error) {
 
 // Commit stores the temporary file at path under key.
 func (c *Disk) Commit(path, key string) error {
+	// on the card before it takes the name: a power cut must not leave a
+	// short file that reads as the whole one
+	if f, err := os.Open(path); err == nil {
+		err = f.Sync()
+		f.Close()
+		if err != nil {
+			return err
+		}
+	}
 	return os.Rename(path, c.path(key))
 }
 
