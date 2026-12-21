@@ -7,6 +7,16 @@ changelog in its repository. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `analytics` package: opt-in usage data per app, a shared install ID on the card, events kept in a small file and posted quietly in the background on the next start.
+- `ui.AnalyticsItem` and `Screen.AskAnalytics`: the settings row and the first-run question.
+- `ui.AboutItem` and `Screen.About`: release, device, Onion version and free memory.
+
+### Fixed
+
+- `cache.Commit` writes the file through to the card before it takes its name, so a power cut can't leave an empty file.
+
 ## [1.3.3] - 2026-12-07
 
 ### Fixed
